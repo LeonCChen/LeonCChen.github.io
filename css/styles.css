@@ -170,6 +170,15 @@ main {
   gap: 0.75rem;
 }
 
+/* Column groups. One column on a phone, two columns on a computer. */
+
+.columns,
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 .small {
   color: var(--slate);
   font-size: 0.9375rem;
@@ -576,4 +585,113 @@ a.button-outline:hover {
   color: var(--slate);
   font-size: 0.875rem;
   text-align: center;
+}
+
+/* Computer layout: 56rem (896 px) wide or more.
+   The bar moves to the top, and the content uses two columns.
+   At 200% zoom the width in rem gets smaller, so the phone layout comes back. */
+
+@media (min-width: 56rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    max-width: 72rem;
+    padding: 0 2.5rem;
+  }
+
+  .top {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 1.5rem 0 1rem;
+  }
+
+  .nav {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 0 1rem;
+    border-top: none;
+  }
+
+  .nav a {
+    flex-direction: row;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-field);
+    font-size: 1.0625rem;
+  }
+
+  .nav a[aria-current="page"] {
+    background: var(--mint);
+  }
+
+  .nav svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  main {
+    grid-column: 1 / -1;
+    gap: 2.5rem;
+    padding: 1.5rem 0 3.5rem;
+    border-top: 2px solid var(--light-gray);
+  }
+
+  .demo {
+    grid-column: 1 / -1;
+    padding: 0 0 1.5rem;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .col {
+    gap: 1.5rem;
+  }
+
+  /* Home: text on the left, art on the right. */
+
+  .hero {
+    align-items: center;
+    padding-top: 1rem;
+  }
+
+  .hero-art {
+    order: 2;
+    width: 100%;
+  }
+
+  .title-home {
+    font-size: 3.25rem;
+  }
+
+  .hero .lead {
+    font-size: 1.375rem;
+  }
+
+  .hero .stack-wide {
+    max-width: 26rem;
+  }
+
+  .card-cream .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 1.75rem;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
 }

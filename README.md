@@ -75,6 +75,7 @@ assets/success-check.svg  Check mark on the sign-up success card
 design/                 The approved design. Do not change it.
 README.md               This file
 CLAUDE.md               Rules for Claude Code in this repository
+.claude/settings.json   Starts Claude Code in plan mode in this repository
 .gitignore              Tells git to ignore .DS_Store
 ```
 
