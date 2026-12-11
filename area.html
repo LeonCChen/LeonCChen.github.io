@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check my area | GasDrop</title>
+  <meta name="description" content="Find out if GasDrop delivers gas in your area. Leave your email or phone and your ZIP code.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-1024.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fredoka:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/area.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="back" href="index.html" aria-label="Back to home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </a>
+      <span class="top-title">Check my area</span>
+    </header>
+
+    <main>
+      <div class="art">
+        <img src="assets/area-pin.svg" alt="" width="342" height="170">
+        <p class="bubble bubble-area">Where are you?</p>
+      </div>
+
+      <div class="stack">
+        <h1 class="title">Are we in your area yet?</h1>
+        <p class="lead">We're starting in a few towns first. Leave your email or phone and your ZIP code, and we'll tell you when we arrive.</p>
+      </div>
+
+      <form class="form" id="area-form" novalidate>
+        <div class="field">
+          <label for="contact">Email or phone number</label>
+          <input id="contact" name="contact" type="text" autocomplete="email" placeholder="you@email.com or 555-123-4567" aria-describedby="contact-error">
+          <p class="error" id="contact-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field field-zip">
+          <label for="zip">ZIP code</label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12345" aria-describedby="zip-error">
+          <p class="error" id="zip-error" role="alert" hidden></p>
+        </div>
+
+        <button class="button" type="submit">Let me know</button>
+        <p class="small">We'll only contact you about GasDrop. No spam, ever.</p>
+      </form>
+
+      <section class="success-card" id="area-done" role="status" aria-labelledby="done-title" hidden>
+        <img src="assets/success-check.svg" alt="" width="72" height="72">
+        <h2 id="done-title" tabindex="-1">Thanks! You're on the list.</h2>
+        <p>This demo does not save your info yet. When sign-ups go live, we'll reach out at <strong id="done-contact"></strong> as soon as GasDrop comes to <strong id="done-zip"></strong>.</p>
+        <a class="button button-outline" href="index.html">Back to home</a>
+      </section>
+    </main>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg>Home</a>
+      <a href="order.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg>Order</a>
+      <a href="area.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>My area</a>
+    </nav>
+    <p class="demo">GasDrop is a demo. Orders and sign-ups are not sent yet.</p>
+  </div>
+</body>
+</html>

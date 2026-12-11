@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order gas | GasDrop</title>
+  <meta name="description" content="Pick how many gallons you need, see the price estimate, and request gas delivery to your car.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-1024.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fredoka:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/order.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="back" href="index.html" aria-label="Back to home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </a>
+      <h1 class="top-title">Order gas</h1>
+    </header>
+
+    <main>
+      <div class="art">
+        <img src="assets/order-pump.svg" alt="" width="342" height="120">
+        <p class="bubble bubble-order">
+          <span class="bubble-title">Fill 'er up?</span>
+          <span class="bubble-text">I already did the math!</span>
+        </p>
+      </div>
+
+      <section class="card" aria-labelledby="gallons-title">
+        <h2 id="gallons-title">How many gallons?</h2>
+        <div class="options">
+          <button class="option" type="button" data-option="2" aria-pressed="false"><span class="option-big">2</span><span class="option-small">gallons</span></button>
+          <button class="option" type="button" data-option="5" aria-pressed="true"><span class="option-big">5</span><span class="option-small">gallons</span></button>
+          <button class="option" type="button" data-option="10" aria-pressed="false"><span class="option-big">10</span><span class="option-small">gallons</span></button>
+          <button class="option" type="button" data-option="full" aria-pressed="false"><span class="option-big">Full</span><span class="option-small">fill to the top</span></button>
+        </div>
+        <p class="note">Gas price today: <strong id="gas-price"></strong> per gallon</p>
+      </section>
+
+      <section class="card card-cream estimate" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Price estimate</h2>
+        <div class="row">
+          <div>
+            <div class="row-label">Gas</div>
+            <div class="row-sub" id="gas-line"></div>
+          </div>
+          <span class="row-amount" id="gas-amount"></span>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-label">Delivery fee</div>
+            <div class="row-sub" id="fee-line"></div>
+          </div>
+          <span class="row-amount" id="fee-amount"></span>
+        </div>
+        <div class="line"></div>
+        <div class="row total">
+          <span class="total-label">Estimated total</span>
+          <span class="total-amount" id="total-amount"></span>
+        </div>
+        <p class="note" id="full-note" hidden>We fill your tank to the top. You pay only for the gallons we pump.</p>
+      </section>
+
+      <form class="form" id="order-form" novalidate>
+        <div class="field">
+          <label for="address">Where is your car?</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Street address" aria-describedby="address-error">
+          <p class="error" id="address-error" role="alert" hidden></p>
+        </div>
+
+        <div class="success" id="order-sent" role="status" hidden>
+          <svg class="success-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3.5 3.5L17 9"></path></svg>
+          <span><strong>Request sent!</strong> (Demo only. No real order was placed.)</span>
+        </div>
+
+        <button class="button" id="order-button" type="submit">Request delivery</button>
+      </form>
+
+      <p class="small">This is an estimate. The final price may change if gas prices change.</p>
+    </main>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg>Home</a>
+      <a href="order.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg>Order</a>
+      <a href="area.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>My area</a>
+    </nav>
+    <p class="demo">GasDrop is a demo. Orders and sign-ups are not sent yet.</p>
+  </div>
+</body>
+</html>

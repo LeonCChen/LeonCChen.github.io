@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GasDrop check my area</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fredoka:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B2A4A}a:hover{color:#0E1830}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2B6CB0;outline-offset:3px}
+button{cursor:pointer;font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1B2A4A; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 14px; padding: 20px 24px 8px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 48px; height: 48px; border-radius: 14px; border: 2px solid #E6EAF2; display: flex; align-items: center; justify-content: center; color: #1B2A4A">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px">Check my area</span>
+</div>
+<main style="display: flex; flex-direction: column; gap: 20px; padding: 12px 24px 28px; flex-grow: 1">
+<svg viewBox="0 0 342 170" width="342" height="170" aria-hidden="true">
+<rect width="342" height="170" rx="24" fill="#DFF3E4"></rect>
+<path d="M0 120C80 110 120 60 200 70S300 40 342 30" stroke="#FFFFFF" stroke-width="16" fill="none"></path>
+<path d="M90 0C100 60 80 110 110 170" stroke="#FFFFFF" stroke-width="12" fill="none"></path>
+<rect x="30" y="34" width="26" height="20" fill="#FFC93C"></rect><path d="M26 36l17-14 17 14z" fill="#E4572E"></path>
+<rect x="270" y="108" width="26" height="20" fill="#7FD1E8"></rect><path d="M266 110l17-14 17 14z" fill="#1B2A4A"></path>
+<rect x="36" y="128" width="26" height="20" fill="#FFFFFF"></rect><path d="M32 130l17-14 17 14z" fill="#1F7A4D"></path>
+<circle cx="181" cy="92" r="62" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-dasharray="6 8"></circle>
+<path d="M181 158c-24-30-40-48-40-72a40 40 0 0 1 80 0c0 24-16 42-40 72z" fill="#E4572E" stroke="#1B2A4A" stroke-width="3"></path>
+<path d="M148 92l14-10M214 92l-14-10" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"></path>
+<rect x="166" y="70" width="30" height="8" rx="3" fill="#1B2A4A"></rect>
+<circle cx="170" cy="78" r="11" fill="#1B2A4A"></circle><circle cx="192" cy="78" r="11" fill="#1B2A4A"></circle>
+<circle cx="168" cy="76" r="4" fill="#BFE3FF"></circle><circle cx="190" cy="76" r="4" fill="#BFE3FF"></circle>
+<path d="M170 104q11 10 22 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<rect x="226" y="10" width="106" height="36" rx="12" fill="#FFFFFF"></rect><path d="M236 44l-10 12 20-10z" fill="#FFFFFF"></path>
+<text x="279" y="33" font-size="14" font-weight="700" fill="#1B2A4A" text-anchor="middle" font-family="Fredoka, sans-serif">Where are you?</text>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1">Are we in your area yet?</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #3A4866">We're starting in a few towns first. Leave your email or phone and your ZIP code, and we'll tell you when we arrive.</p>
+</div>
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="contact" style="font-size: 18px; font-weight: 700">Email or phone number</label>
+<input id="contact" type="text" autocomplete="email" placeholder="you@email.com or 555-123-4567" value="{{ contact }}" onChange="{{ setContact }}" style="min-height: 56px; box-sizing: border-box; font-size: 18px; font-family: inherit; border: 2px solid #8A96AD; border-radius: 14px; padding: 0 16px; color: #1B2A4A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="zip" style="font-size: 18px; font-weight: 700">ZIP code</label>
+<input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12345" value="{{ zip }}" onChange="{{ setZip }}" style="min-height: 56px; width: 160px; box-sizing: border-box; font-size: 18px; font-family: inherit; border: 2px solid #8A96AD; border-radius: 14px; padding: 0 16px; color: #1B2A4A">
+</div>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 16px; font-weight: 700; color: #B42318">Please add your email or phone, and a 5-digit ZIP code.</p>
+</sc-if>
+<button type="button" onClick="{{ submit }}" style="min-height: 64px; border-radius: 18px; border: none; background: #1F7A4D; color: #FFFFFF; font-size: 22px; font-weight: 700">Let me know</button>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #3A4866; text-align: center">We'll only contact you about GasDrop. No spam, ever.</p>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #E3F4EA; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" fill="#1F7A4D"></circle><path d="M22 37l10 10 19-20" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 10l6 4M66 12l-6 4M10 64l6-5M64 62l-6-5" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"></path></svg>
+<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 26px">You're on the list!</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A4866">We'll reach out at {{ contact }} as soon as GasDrop comes to {{ zip }}.</p>
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; width: 100%; border-radius: 18px; border: 2px solid #1B2A4A; background: #FFFFFF; color: #1B2A4A; font-size: 19px; font-weight: 700; text-decoration: none">Back to home</a>
+</div>
+</sc-if>
+</main>
+<nav aria-label="Main" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid #E6EAF2; background: #FFFFFF; padding: 8px 8px 20px">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-decoration: none; color: #3A4866; font-size: 15px; font-weight: 700">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg>Home</a>
+<a href="Order.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-decoration: none; color: #3A4866; font-size: 15px; font-weight: 700">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg>Order</a>
+<a href="Interest.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-decoration: none; color: #1F7A4D; font-size: 15px; font-weight: 700">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>My area</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  state = { contact: '', zip: '', done: false, error: false };
+  renderVals() {
+    const s = this.state || {};
+    const contact = s.contact || '';
+    const zip = s.zip || '';
+    return {
+      contact,
+      zip,
+      showForm: !s.done,
+      done: !!s.done,
+      hasError: !!s.error,
+      setContact: (e) => this.setState({ contact: e.target.value, error: false }),
+      setZip: (e) => this.setState({ zip: e.target.value.replace(/\D/g, '').slice(0, 5), error: false }),
+      submit: () => {
+        const ok = contact.trim().length > 3 && /^\d{5}$/.test(zip);
+        this.setState(ok ? { done: true, error: false } : { error: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
