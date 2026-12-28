@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GasDrop: gas delivered to your car</title>
-  <meta name="description" content="GasDrop brings gas to your car. Order gas and a driver fills your tank where your car is parked.">
+  <meta name="description" content="GasDrop brings gas to your car. Pick your car, choose your gallons, and a driver fills your tank where your car is parked.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-1024.png">
@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fredoka:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/order.js"></script>
 </head>
 <body>
   <div class="page">
@@ -21,23 +22,120 @@
     </header>
 
     <main>
-      <div class="columns hero">
+      <div class="hero">
         <img class="hero-art" src="assets/home-hero.svg" alt="" width="342" height="210">
-
-        <div class="col">
-          <div class="stack">
-            <h1 class="title-home">Gas delivered right to your car.</h1>
-            <p class="lead">Feeling sick? Busy at work? Stay put. We drive to you and fill up your tank.</p>
-          </div>
-
-          <div class="stack-wide">
-            <a class="button" href="order.html">Order gas
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </a>
-            <a class="button button-outline" href="area.html">Do you serve my area?</a>
-          </div>
+        <div class="stack">
+          <h1>Gas delivered right to your car.</h1>
+          <p class="lead">Feeling sick? Busy at work? Stay put. We drive to you and fill up your tank.</p>
         </div>
       </div>
+
+      <form class="form" id="order-form" novalidate>
+        <section class="card" aria-labelledby="car-title">
+          <h2 id="car-title">What car do you have?</h2>
+          <div class="field">
+            <label for="make">Make</label>
+            <select id="make" autocomplete="off"></select>
+          </div>
+          <div class="field pop" id="model-field" hidden>
+            <label for="model">Model</label>
+            <select id="model" autocomplete="off"></select>
+          </div>
+          <div class="field pop" id="years-field" hidden>
+            <label for="years">Year</label>
+            <select id="years" autocomplete="off"></select>
+          </div>
+        </section>
+
+        <section class="card pop" id="gallons-step" aria-labelledby="gallons-title" hidden>
+          <div class="art">
+            <img src="assets/order-pump.svg" alt="" width="342" height="120">
+            <p class="bubble">
+              <span class="bubble-title">Fill 'er up?</span>
+              <span class="bubble-text">I already did the math!</span>
+            </p>
+          </div>
+          <div class="stack">
+            <h2 id="gallons-title"><label for="gallons">How many gallons?</label></h2>
+            <p class="note" id="tank-note"></p>
+          </div>
+          <div>
+            <p class="gallons-text" id="gallons-text"></p>
+            <input class="slider" id="gallons" type="range" step="1" autocomplete="off" aria-describedby="tank-note">
+            <div class="slider-ends" aria-hidden="true">
+              <span id="slider-start"></span>
+              <span id="slider-end"></span>
+            </div>
+          </div>
+
+          <div class="estimate">
+            <h3>Price estimate</h3>
+            <div class="row">
+              <div>
+                <div class="row-label">Gas</div>
+                <div class="row-sub" id="gas-line"></div>
+              </div>
+              <span class="row-amount" id="gas-amount"></span>
+            </div>
+            <div class="row">
+              <div>
+                <div class="row-label">Per-gallon fee</div>
+                <div class="row-sub" id="fee-line"></div>
+              </div>
+              <span class="row-amount" id="fee-amount"></span>
+            </div>
+            <div class="row">
+              <div class="row-label">Delivery fee</div>
+              <span class="row-amount" id="delivery-amount"></span>
+            </div>
+            <div class="line"></div>
+            <div class="row total">
+              <span class="total-label">Estimated total</span>
+              <span class="total-amount" id="total-amount"></span>
+            </div>
+            <p class="note" id="full-note" hidden>We fill your tank to the top. You pay only for the gallons we pump.</p>
+            <p class="note">When you order more gallons, the per-gallon fee goes down. The final price can change if gas prices change.</p>
+          </div>
+
+          <button class="button" id="gallons-next" type="button">Next</button>
+        </section>
+
+        <section class="card pop" id="address-step" hidden>
+          <div class="field">
+            <h2><label for="address">Where is your car?</label></h2>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Street address" aria-describedby="address-error">
+            <p class="error" id="address-error" role="alert" hidden></p>
+          </div>
+          <button class="button" id="address-next" type="button">Next</button>
+        </section>
+
+        <section class="card pop" id="zip-step" hidden>
+          <div class="field field-zip">
+            <h2><label for="zip">What is the ZIP code there?</label></h2>
+            <p class="note" id="zip-note">We are starting in a few towns first.</p>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12345" aria-describedby="zip-note zip-error">
+            <p class="error" id="zip-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="card pop" id="contact-step" hidden>
+          <div class="field">
+            <h2><label for="contact">What is your email or phone number?</label></h2>
+            <p class="note" id="contact-note">We only contact you about GasDrop. No spam, ever.</p>
+            <input id="contact" name="contact" type="text" autocomplete="email" placeholder="you@email.com or 555-123-4567" aria-describedby="contact-note contact-error">
+            <p class="error" id="contact-error" role="alert" hidden></p>
+          </div>
+          <button class="button" id="order-button" type="submit"></button>
+        </section>
+      </form>
+
+      <section class="success-card" id="order-done" aria-labelledby="done-title" hidden>
+        <img src="assets/success-check.svg" alt="" width="72" height="72">
+        <h2 id="done-title" tabindex="-1">Request sent!</h2>
+        <p><strong id="done-order"></strong><br><span id="done-address"></span><br><span id="done-contact"></span></p>
+        <p>This is a demo. No real order was placed, and your info was not saved.</p>
+        <a class="button button-outline" href="index.html">Start a new order</a>
+      </section>
 
       <section class="card card-cream" aria-labelledby="how">
         <h2 id="how">How it works</h2>
@@ -45,37 +143,29 @@
           <li class="step">
             <span class="step-number" aria-hidden="true">1</span>
             <div>
-              <div class="step-title">Choose your gallons</div>
-              <div class="step-text">Pick how much gas you need and see the price right away.</div>
+              <div class="step-title">Pick your car</div>
+              <div class="step-text">We know the tank size of 50 common cars.</div>
             </div>
           </li>
           <li class="step">
             <span class="step-number" aria-hidden="true">2</span>
             <div>
-              <div class="step-title">We drive to you</div>
-              <div class="step-text">Home, the office, or the doctor's. Wherever your car is parked.</div>
+              <div class="step-title">Choose your gallons</div>
+              <div class="step-text">Move the slider and see the price right away.</div>
             </div>
           </li>
           <li class="step">
             <span class="step-number" aria-hidden="true">3</span>
             <div>
-              <div class="step-title">Your tank is full</div>
-              <div class="step-text">We fill it up. You never leave your couch.</div>
+              <div class="step-title">We drive to you</div>
+              <div class="step-text">Home, the office, or the doctor's. We fill your tank where your car is parked.</div>
             </div>
           </li>
         </ol>
       </section>
     </main>
 
-    <nav class="nav" aria-label="Main">
-      <a href="index.html" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg>Home</a>
-      <a href="order.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"></path></svg>Order</a>
-      <a href="area.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>My area</a>
-    </nav>
-    <p class="demo">GasDrop is a demo. Orders and sign-ups are not sent yet.</p>
+    <p class="demo">GasDrop is a demo. Orders are not sent or saved.</p>
   </div>
 </body>
 </html>

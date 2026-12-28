@@ -2,7 +2,7 @@
 
 ## The site
 
-GasDrop is a demo website for gas delivery to a car. It has three pages: Home, Order, and Check my area.
+GasDrop is a demo website for gas delivery to a car. It has one page. Each answer in the order form opens the next question.
 GitHub Pages serves the files from `main` at https://leoncchen.github.io/. The site does not send, save, or charge anything.
 
 ## Plan first
@@ -31,7 +31,7 @@ Apply these rules to every file, every decision, and every sentence. If two rule
    - Use 20 words or fewer for an instruction. Use 25 words or fewer for a description.
    - Write one instruction in each sentence. Use the imperative, the active voice, and the present tense.
    - Use simple words, with no idioms or slang. Use one word for one thing: always "page".
-   - Use "the", "a", and "an" before nouns. Give exact values: "$0.50 per gallon".
+   - Use "the", "a", and "an" before nouns. Give exact values: "$4.00 per gallon".
    - Use numbered steps with one action each. Show the result: "Result: The page opens."
    - Put a CAUTION before a step that can cause data loss or cost money.
 
@@ -45,6 +45,7 @@ Apply these rules to every file, every decision, and every sentence. If two rule
 
 - Use relative paths only. Do not start a path with `/`.
 - Prices are only in `js/pricing.js`. Do the math in whole cents.
+- Tank sizes are only in `js/cars.js`. Use US versions, US gallons, and a source that you opened.
 - Keep all styles in `css/styles.css`. Use sizes in rem. The only outside files are the Google Fonts.
 - Do not change the `design/` folder.
 

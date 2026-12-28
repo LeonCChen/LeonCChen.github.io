@@ -1,15 +1,19 @@
 // Price math for GasDrop. This file has no page code.
 // This is the only file that holds the prices. All amounts are whole cents.
 
+export const MIN_GALLONS = 2;
 export const GAS_CENTS_PER_GALLON = 400;
-export const FEE_CENTS_PER_GALLON = 50;
+export const DELIVERY_CENTS = 500;
 
-// The gallon options on the Order page. "full" has no fixed total.
-export const OPTIONS = ["2", "5", "10", "full"];
+// The per-gallon fee is highest at MIN_GALLONS.
+// It goes down by the step for each extra gallon, and it stops at the lowest fee.
+const HIGHEST_FEE_CENTS = 100;
+const FEE_STEP_CENTS = 5;
+const LOWEST_FEE_CENTS = 25;
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-// Show whole cents as US dollars. Example: 2250 gives "$22.50".
+// Show whole cents as US dollars. Example: 5100 gives "$51.00".
 export function formatCents(cents) {
   if (!Number.isInteger(cents) || cents < 0) {
     throw new Error(
@@ -19,26 +23,17 @@ export function formatCents(cents) {
   return dollars.format(cents / 100);
 }
 
-// Give the price for one gallon option.
-// A fixed option gives totals. The "full" option gives prices per gallon.
-export function quote(option) {
-  if (!OPTIONS.includes(option)) {
+// Give the price for a number of gallons.
+export function quote(gallons) {
+  if (!Number.isInteger(gallons) || gallons < MIN_GALLONS) {
     throw new Error(
-      `pricing.js: Gallon option not known. Got: ${JSON.stringify(option)}. Fix: use ${OPTIONS.join(", ")}.`
+      `pricing.js: Gallons are not correct. Got: ${JSON.stringify(gallons)}. Fix: give a whole number that is ${MIN_GALLONS} or more.`
     );
   }
 
-  if (option === "full") {
-    return {
-      full: true,
-      gasCents: GAS_CENTS_PER_GALLON,
-      feeCents: FEE_CENTS_PER_GALLON,
-      totalCents: GAS_CENTS_PER_GALLON + FEE_CENTS_PER_GALLON,
-    };
-  }
-
-  const gallons = Number(option);
+  const extraGallons = gallons - MIN_GALLONS;
+  const feeCentsPerGallon = Math.max(LOWEST_FEE_CENTS, HIGHEST_FEE_CENTS - extraGallons * FEE_STEP_CENTS);
   const gasCents = gallons * GAS_CENTS_PER_GALLON;
-  const feeCents = gallons * FEE_CENTS_PER_GALLON;
-  return { full: false, gallons, gasCents, feeCents, totalCents: gasCents + feeCents };
+  const feeCents = gallons * feeCentsPerGallon;
+  return { gasCents, feeCentsPerGallon, feeCents, totalCents: gasCents + feeCents + DELIVERY_CENTS };
 }

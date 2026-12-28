@@ -1,4 +1,4 @@
-/* GasDrop styles. All three pages use this file. */
+/* GasDrop styles. The page index.html uses this file. */
 
 :root {
   --navy: #1B2A4A;
@@ -12,7 +12,6 @@
   --red: #B42318;
   --light-gray: #E6EAF2;
   --field-gray: #8A96AD;
-  --option-gray: #C5CDDB;
   --focus: #2B6CB0;
   --white: #FFFFFF;
 
@@ -46,15 +45,21 @@ body {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.1;
+}
+
+h1 {
+  font-size: 2.25rem;
 }
 
 img {
@@ -73,13 +78,15 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -119,24 +126,6 @@ button {
   height: 2.125rem;
 }
 
-.back {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid var(--light-gray);
-  border-radius: var(--radius-field);
-}
-
-.top-title {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
 main {
   display: flex;
   flex-grow: 1;
@@ -145,17 +134,16 @@ main {
   padding: 0.75rem var(--page-margin) 1.75rem;
 }
 
-.title-home {
-  font-size: 2.25rem;
+/* Headline and art */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.title {
-  font-size: 1.75rem;
-}
-
-.lead {
-  color: var(--slate);
-  font-size: 1.1875rem;
+.hero-art {
+  width: 100%;
 }
 
 .stack {
@@ -164,25 +152,9 @@ main {
   gap: 0.625rem;
 }
 
-.stack-wide {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* Column groups. One column on a phone, two columns on a computer. */
-
-.columns,
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.small {
+.lead {
   color: var(--slate);
-  font-size: 0.9375rem;
-  text-align: center;
+  font-size: 1.1875rem;
 }
 
 /* Buttons */
@@ -191,23 +163,18 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
   width: 100%;
   min-height: 4rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem;
   border: none;
   border-radius: var(--radius-button);
   background: var(--green);
   color: var(--white);
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-}
-
-a.button:hover {
-  color: var(--white);
 }
 
 .button-outline {
@@ -216,10 +183,6 @@ a.button:hover {
   background: var(--white);
   color: var(--navy);
   font-size: 1.1875rem;
-}
-
-a.button-outline:hover {
-  color: var(--navy-dark);
 }
 
 /* Cards */
@@ -242,7 +205,11 @@ a.button-outline:hover {
   font-size: 1.5rem;
 }
 
-/* Home: how it works */
+.card h3 {
+  font-size: 1.25rem;
+}
+
+/* How it works */
 
 .steps {
   display: flex;
@@ -284,6 +251,95 @@ a.button-outline:hover {
   font-size: 1rem;
 }
 
+/* Order form */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* The next question comes into view when the page opens it. */
+
+.pop {
+  scroll-margin: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .pop {
+    animation: pop 0.3s ease-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* Fields */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field > label {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--field-gray);
+  border-radius: var(--radius-field);
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+/* The arrow of a list is larger than the arrow of the browser. Its color is the navy color. */
+
+.field select {
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2A4A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-position: right 0.875rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.field-zip input {
+  max-width: 10rem;
+}
+
+.error {
+  color: var(--red);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.note {
+  color: var(--slate);
+  font-size: 1rem;
+}
+
 /* Art with a speech bubble */
 
 .art {
@@ -296,30 +352,24 @@ a.button-outline:hover {
 
 .bubble {
   position: absolute;
+  top: 50%;
+  right: 4.5%;
+  width: 47%;
   padding: 0.5rem 0.75rem;
   border-radius: 1rem;
   background: var(--white);
   color: var(--navy);
   line-height: 1.25;
   text-align: center;
+  transform: translateY(-50%);
 }
 
 .bubble::after {
   content: "";
   position: absolute;
-  border-style: solid;
-}
-
-.bubble-order {
-  top: 50%;
-  right: 4.5%;
-  width: 47%;
-  transform: translateY(-50%);
-}
-
-.bubble-order::after {
   bottom: 0.5rem;
   left: -0.75rem;
+  border-style: solid;
   border-width: 0.5rem 0.875rem 0.25rem 0;
   border-color: transparent var(--white) transparent transparent;
 }
@@ -337,75 +387,80 @@ a.button-outline:hover {
   font-size: 0.875rem;
 }
 
-.bubble-area {
-  top: 6%;
-  right: 3%;
-  padding: 0.375rem 0.75rem;
+/* Gallon slider */
+
+.gallons-text {
   font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.bubble-area::after {
-  bottom: -0.625rem;
-  left: 0.75rem;
-  border-width: 0.75rem 0.875rem 0 0;
-  border-color: var(--white) transparent transparent transparent;
-}
-
-/* Order: gallon options */
-
-.options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.option {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.125rem;
-  min-height: 4.5rem;
-  padding: 0.375rem;
-  border: 3px solid var(--option-gray);
-  border-radius: var(--radius-button);
-  background: var(--white);
-  color: var(--navy);
-}
-
-.option[aria-pressed="true"] {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--white);
-}
-
-.option-big {
-  font-family: var(--font-heading);
-  font-size: 1.625rem;
+  font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.1;
+  text-align: center;
 }
 
-.option-small {
-  font-size: 0.9375rem;
+.slider {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* A browser ignores a full rule when it does not know one selector.
+   Thus the two browser types have separate rules for the track and the handle. */
+
+.slider::-webkit-slider-runnable-track {
+  height: 1rem;
+  border-radius: 0.5rem;
+  background: var(--field-gray);
+}
+
+.slider::-moz-range-track {
+  height: 1rem;
+  border-radius: 0.5rem;
+  background: var(--field-gray);
+}
+
+.slider::-webkit-slider-thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -0.875rem;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--navy);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--navy);
+}
+
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.note {
-  color: var(--slate);
-  font-size: 1rem;
-}
-
-.note strong {
-  color: var(--navy);
-}
-
-/* Order: price estimate */
+/* Price estimate */
 
 .estimate {
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-button);
+  background: var(--cream);
 }
 
 .row {
@@ -437,6 +492,7 @@ a.button-outline:hover {
 }
 
 .total {
+  flex-wrap: wrap;
   align-items: center;
 }
 
@@ -446,6 +502,7 @@ a.button-outline:hover {
 }
 
 .total-amount {
+  margin-left: auto;
   color: var(--green);
   font-family: var(--font-heading);
   font-size: 2.125rem;
@@ -453,65 +510,7 @@ a.button-outline:hover {
   line-height: 1.1;
 }
 
-/* Fields */
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.field label {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.field input {
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0 1rem;
-  border: 2px solid var(--field-gray);
-  border-radius: var(--radius-field);
-  background: var(--white);
-  color: var(--navy);
-  font-size: 1.125rem;
-}
-
-.field input[aria-invalid="true"] {
-  border-color: var(--red);
-}
-
-.field-zip input {
-  max-width: 10rem;
-}
-
-.error {
-  color: var(--red);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Success messages */
-
-.success {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  border-radius: 1rem;
-  background: var(--mint);
-  font-size: 1.0625rem;
-}
-
-.success-icon {
-  flex-shrink: 0;
-}
+/* Success message */
 
 .success-card {
   display: flex;
@@ -548,37 +547,7 @@ a.button-outline:hover {
   overflow-wrap: anywhere;
 }
 
-/* Bottom bar and demo notice */
-
-.nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0.5rem 0.5rem 0.75rem;
-  border-top: 2px solid var(--light-gray);
-  background: var(--white);
-}
-
-.nav a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-height: 3.5rem;
-  color: var(--slate);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.nav a[aria-current="page"] {
-  color: var(--green);
-}
-
-.nav svg {
-  width: 1.625rem;
-  height: 1.625rem;
-}
+/* Demo notice */
 
 .demo {
   padding: 0 var(--page-margin) 1.25rem;
@@ -588,110 +557,53 @@ a.button-outline:hover {
 }
 
 /* Computer layout: 56rem (896 px) wide or more.
-   The bar moves to the top, and the content uses two columns.
+   The headline and the art are side by side. The order form stays in one column.
    At 200% zoom the width in rem gets smaller, so the phone layout comes back. */
 
 @media (min-width: 56rem) {
   .page {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto 1fr auto;
     max-width: 72rem;
-    padding: 0 2.5rem;
-  }
-
-  .top {
-    grid-column: 1;
-    grid-row: 1;
-    padding: 1.5rem 0 1rem;
-  }
-
-  .nav {
-    display: flex;
-    grid-column: 2;
-    grid-row: 1;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1.5rem 0 1rem;
-    border-top: none;
-  }
-
-  .nav a {
-    flex-direction: row;
-    gap: 0.5rem;
-    min-height: 3rem;
     padding: 0 1rem;
-    border-radius: var(--radius-field);
-    font-size: 1.0625rem;
-  }
-
-  .nav a[aria-current="page"] {
-    background: var(--mint);
-  }
-
-  .nav svg {
-    width: 1.375rem;
-    height: 1.375rem;
   }
 
   main {
-    grid-column: 1 / -1;
     gap: 2.5rem;
-    padding: 1.5rem 0 3.5rem;
-    border-top: 2px solid var(--light-gray);
+    padding-bottom: 3.5rem;
   }
 
-  .demo {
-    grid-column: 1 / -1;
-    padding: 0 0 1.5rem;
+  h1 {
+    font-size: 3.25rem;
   }
-
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 3rem;
-  }
-
-  .col {
-    gap: 1.5rem;
-  }
-
-  /* Home: text on the left, art on the right. */
 
   .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    padding-top: 1rem;
+    gap: 3rem;
   }
 
   .hero-art {
     order: 2;
-    width: 100%;
   }
 
-  .title-home {
-    font-size: 3.25rem;
-  }
-
-  .hero .lead {
+  .lead {
     font-size: 1.375rem;
   }
 
-  .hero .stack-wide {
-    max-width: 26rem;
-  }
-
-  .card-cream .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+  .form,
+  .success-card {
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
   }
 
   .card {
     padding: 1.75rem;
   }
 
-  .title {
-    font-size: 2.5rem;
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }

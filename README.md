@@ -10,15 +10,17 @@ This is a demo.
 
 What works:
 
-- The Home page, the Order page, and the Check my area page.
-- On the Order page, you can select 2, 5, or 10 gallons or a full tank. The price estimate changes.
-- On the Order page, the address check shows a message when the field is empty.
-- On the Check my area page, the email, phone, and ZIP code checks show a message under each field.
+- The site has one page. Each answer in the order form opens the next question.
+- You select your car from a list of 50 common cars. You can also select "Not listed".
+- You move a slider to set the gallons. The tank size of the car sets the end of the slider.
+- The price estimate changes when you move the slider.
+- The address, ZIP code, email, and phone checks show a message under each field.
 
 What does not work:
 
 - The site does not send, save, or charge anything.
-- "Request sent!" and "Thanks! You're on the list." are demo messages only.
+- "Request sent!" is a demo message only.
+- The site does not know which ZIP codes have delivery. It accepts each 5-digit ZIP code.
 
 ## What you need
 
@@ -32,10 +34,10 @@ You do not need Node or npm. The site has no build step and no packages.
 1. Open Terminal.
 2. Go to the folder of this repository.
 3. Run `python3 -m http.server 8000`.
-4. Open http://localhost:8000 in your browser. Result: The Home page opens.
+4. Open http://localhost:8000 in your browser. Result: The page opens.
 5. Push Control-C in Terminal to stop the server.
 
-Do not double-click `index.html`. The browser blocks the page scripts when you open a file that way. The Order page then shows no prices.
+Do not double-click `index.html`. The browser blocks the page scripts when you open a file that way. The car list is then empty.
 
 ## Publish with GitHub Pages
 
@@ -59,19 +61,16 @@ Notes:
 ## Files
 
 ```
-index.html              Home page
-order.html              Order page
-area.html               Check my area page
+index.html              The page
 css/styles.css          All styles. The colors are CSS variables at the top.
+js/order.js             Order form behavior and the form checks
 js/pricing.js           Price math only. The only file with the prices.
-js/order.js             Order page behavior
-js/area.js              Check my area page behavior and the form checks
+js/cars.js              Tank sizes. The only file with the cars.
 assets/logo.svg         Logo and favicon
 assets/app-icon-1024.png  Apple touch icon
-assets/home-hero.svg    Home page art
-assets/order-pump.svg   Order page art
-assets/area-pin.svg     Check my area page art
-assets/success-check.svg  Check mark on the sign-up success card
+assets/home-hero.svg    Art at the top of the page
+assets/order-pump.svg   Art above the slider
+assets/success-check.svg  Check mark on the success card
 design/                 The approved design. Do not change it.
 README.md               This file
 CLAUDE.md               Rules for Claude Code in this repository
@@ -81,16 +80,41 @@ CLAUDE.md               Rules for Claude Code in this repository
 
 ## Prices
 
-Gas is $4.00 per gallon. The delivery fee is $0.50 per gallon. `js/pricing.js` keeps these values in whole cents (400 and 50).
+An order has three parts. `js/pricing.js` keeps the values in whole cents.
 
-| Pick | Gas | Delivery fee | Estimated total |
-|---|---|---|---|
-| 2 | 2 gal × $4.00 = $8.00 | 2 gal × $0.50 = $1.00 | $9.00 |
-| 5 | 5 gal × $4.00 = $20.00 | 5 gal × $0.50 = $2.50 | $22.50 |
-| 10 | 10 gal × $4.00 = $40.00 | 10 gal × $0.50 = $5.00 | $45.00 |
-| Full | $4.00/gal | $0.50/gal | $4.50/gal |
+- Gas: $4.00 per gallon.
+- Per-gallon fee: $1.00 at 2 gallons. The fee goes down $0.05 for each extra gallon. It stops at $0.25.
+- Delivery fee: $5.00 for each order.
+
+| Gallons | Gas | Per-gallon fee | Delivery fee | Estimated total |
+|---|---|---|---|---|
+| 2 | 2 × $4.00 = $8.00 | 2 × $1.00 = $2.00 | $5.00 | $15.00 |
+| 5 | 5 × $4.00 = $20.00 | 5 × $0.85 = $4.25 | $5.00 | $29.25 |
+| 10 | 10 × $4.00 = $40.00 | 10 × $0.60 = $6.00 | $5.00 | $51.00 |
+| 15 | 15 × $4.00 = $60.00 | 15 × $0.35 = $5.25 | $5.00 | $70.25 |
+| 20 | 20 × $4.00 = $80.00 | 20 × $0.25 = $5.00 | $5.00 | $90.00 |
 
 To change a price, change it only in `js/pricing.js`.
+
+## Cars
+
+`js/cars.js` has 50 common cars. All are US versions, and all sizes are in US gallons.
+The sizes come from US carmaker documents and Kelley Blue Book (kbb.com). We read them in December 2026.
+
+Limits:
+
+- The list shows common cars. It is not an exact sales ranking.
+- Each year range has one size, for the most common gasoline version. Other versions can have a different tank.
+- Pickup trucks have the largest differences. A Ford F-150 can have a tank of 23, 26, or 36 gallons.
+- Two sources disagree about the 2026 Volkswagen Jetta (12.8 or 13.2 gallons). We use 12.8.
+
+To add or change a car:
+
+1. Find the tank size on a US page of the carmaker, or on kbb.com.
+2. Open `js/cars.js`.
+3. Add or change one line. Use this form: `{ make: "Honda", model: "Civic", tanks: [[2012, 2015, 13.2], [2016, 2026, 12.4]] },`
+4. Make sure that the year ranges of one model do not overlap.
+5. Load the page again. Result: The car shows in the list.
 
 ## Our rules
 
@@ -102,10 +126,11 @@ To change a price, change it only in `js/pricing.js`.
 
 | Problem | Cause | Fix |
 |---|---|---|
-| The Order page shows no prices. | You opened the file with a double-click. The browser blocks the page scripts. | Start the local server. Open http://localhost:8000/order.html. |
-| The Order page shows no prices on a server. | A script has an error. | Open the browser console. Read the error. It names the file and the fix. |
-| GitHub Pages shows "404". | Pages is off, or the first publish is not complete. | Do the steps in "Publish with GitHub Pages". Wait 10 minutes. Load the page again. |
-| A link works on your computer but not on GitHub Pages. | The path starts with `/`, or the letter case is wrong. | Use relative paths, for example `order.html`. Use the same letter case as the file name. |
+| The car list is empty. | You opened the file with a double-click. The browser blocks the page scripts. | Start the local server. Open http://localhost:8000. |
+| The car list is empty on a server. | A script has an error. | Open the browser console. Read the error. It names the file and the fix. |
+| An old link to `order.html` or `area.html` shows "404". | The site has only one page now. | Use https://leoncchen.github.io/ |
+| GitHub Pages shows "404" for the site. | Pages is off, or the first publish is not complete. | Do the steps in "Publish with GitHub Pages". Wait 10 minutes. Load the page again. |
+| A link works on your computer but not on GitHub Pages. | The path starts with `/`, or the letter case is wrong. | Use relative paths, for example `css/styles.css`. Use the same letter case as the file name. |
 | An image does not show. | The `src` path is wrong. | Make sure the file is in `assets/`. Use the path `assets/<name>`. |
 
 ## Not in this version
@@ -117,8 +142,9 @@ To change a price, change it only in `js/pricing.js`.
 
 Ideas for later:
 
-- Send the sign-ups somewhere, for example to a form service.
+- Send the orders somewhere, for example to a form service.
 - Take real orders.
+- Check the ZIP code against a list of delivery areas.
 - Take payments. This needs a host other than GitHub Pages.
 
 ## Work together
@@ -126,6 +152,6 @@ Ideas for later:
 1. Pull the latest `main` before you start: `git pull`.
 2. Make a branch: `git switch -c <branch-name>`.
 3. Make your change.
-4. Open the three pages on the local server. Try each button and each form.
+4. Open the page on the local server. Try each question and each error message.
 5. Push the branch: `git push -u origin <branch-name>`.
 6. Open a pull request on GitHub.
