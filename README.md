@@ -11,20 +11,23 @@ This is a demo.
 What works:
 
 - The site has one page. Each answer in the order form opens the next question.
-- You select your car from a list of 50 common cars. You can also select "Not listed".
+- You select your car from a list of 100 common cars. You can also select "Not listed".
 - You move a slider to set the gallons. The tank size of the car sets the end of the slider.
 - The price estimate changes when you move the slider.
-- The address, ZIP code, email, and phone checks show a message under each field.
+- The order form asks for an email address and an optional phone number.
+- The member form at the bottom asks for a name, an email address, an optional phone number, and a ZIP code.
+- Each field that is not correct shows a message under the field.
 
 What does not work:
 
 - The site does not send, save, or charge anything.
-- "Request sent!" is a demo message only.
+- "Request sent!" and "Thanks!" are demo messages only.
+- The member form does not make an account.
 - The site does not know which ZIP codes have delivery. It accepts each 5-digit ZIP code.
 
 ## What you need
 
-- A web browser.
+- A current web browser. For Safari, use version 15.4 or newer.
 - Python 3, for the local server. We used Python 3.15.2.
 
 You do not need Node or npm. The site has no build step and no packages.
@@ -63,19 +66,20 @@ Notes:
 ```
 index.html              The page
 css/styles.css          All styles. The colors are CSS variables at the top.
-js/order.js             Order form behavior and the form checks
+js/order.js             Order form behavior
+js/member.js            Member form behavior
+js/checks.js            Shared code for the two forms
 js/pricing.js           Price math only. The only file with the prices.
 js/cars.js              Tank sizes. The only file with the cars.
 assets/logo.svg         Logo and favicon
 assets/app-icon-1024.png  Apple touch icon
 assets/home-hero.svg    Art at the top of the page
 assets/order-pump.svg   Art above the slider
-assets/success-check.svg  Check mark on the success card
+assets/success-check.svg  Check mark on the success cards
 design/                 The approved design. Do not change it.
 README.md               This file
-CLAUDE.md               Rules for Claude Code in this repository
 .claude/settings.json   Starts Claude Code in plan mode in this repository
-.gitignore              Tells git to ignore .DS_Store
+.gitignore              Tells git to ignore .DS_Store and CLAUDE.md
 ```
 
 ## Prices
@@ -83,22 +87,22 @@ CLAUDE.md               Rules for Claude Code in this repository
 An order has three parts. `js/pricing.js` keeps the values in whole cents.
 
 - Gas: $4.00 per gallon.
-- Per-gallon fee: $1.00 at 2 gallons. The fee goes down $0.05 for each extra gallon. It stops at $0.25.
+- Per-gallon fee: $0.50 per gallon.
 - Delivery fee: $5.00 for each order.
 
 | Gallons | Gas | Per-gallon fee | Delivery fee | Estimated total |
 |---|---|---|---|---|
-| 2 | 2 × $4.00 = $8.00 | 2 × $1.00 = $2.00 | $5.00 | $15.00 |
-| 5 | 5 × $4.00 = $20.00 | 5 × $0.85 = $4.25 | $5.00 | $29.25 |
-| 10 | 10 × $4.00 = $40.00 | 10 × $0.60 = $6.00 | $5.00 | $51.00 |
-| 15 | 15 × $4.00 = $60.00 | 15 × $0.35 = $5.25 | $5.00 | $70.25 |
-| 20 | 20 × $4.00 = $80.00 | 20 × $0.25 = $5.00 | $5.00 | $90.00 |
+| 2 | 2 × $4.00 = $8.00 | 2 × $0.50 = $1.00 | $5.00 | $14.00 |
+| 5 | 5 × $4.00 = $20.00 | 5 × $0.50 = $2.50 | $5.00 | $27.50 |
+| 10 | 10 × $4.00 = $40.00 | 10 × $0.50 = $5.00 | $5.00 | $50.00 |
+| 15 | 15 × $4.00 = $60.00 | 15 × $0.50 = $7.50 | $5.00 | $72.50 |
+| 20 | 20 × $4.00 = $80.00 | 20 × $0.50 = $10.00 | $5.00 | $95.00 |
 
 To change a price, change it only in `js/pricing.js`.
 
 ## Cars
 
-`js/cars.js` has 50 common cars. All are US versions, and all sizes are in US gallons.
+`js/cars.js` has 100 common cars. All are US versions, and all sizes are in US gallons.
 The sizes come from US carmaker documents and Kelley Blue Book (kbb.com). We read them in December 2026.
 
 Limits:
@@ -106,6 +110,8 @@ Limits:
 - The list shows common cars. It is not an exact sales ranking.
 - Each year range has one size, for the most common gasoline version. Other versions can have a different tank.
 - Pickup trucks have the largest differences. A Ford F-150 can have a tank of 23, 26, or 36 gallons.
+- The Ford Bronco size is for the four-door version (20.8 gallons). The two-door version has 16.9 gallons.
+- The sources for the 2015 to 2017 Ford Edge give 18.2 to 19.2 gallons. We use 18.3.
 - Two sources disagree about the 2026 Volkswagen Jetta (12.8 or 13.2 gallons). We use 12.8.
 
 To add or change a car:
@@ -142,7 +148,7 @@ To add or change a car:
 
 Ideas for later:
 
-- Send the orders somewhere, for example to a form service.
+- Send the orders and the member sign-ups somewhere, for example to a form service.
 - Take real orders.
 - Check the ZIP code against a list of delivery areas.
 - Take payments. This needs a host other than GitHub Pages.

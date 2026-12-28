@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fredoka:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/order.js"></script>
+  <script type="module" src="js/member.js"></script>
 </head>
 <body>
   <div class="page">
@@ -94,7 +95,7 @@
               <span class="total-amount" id="total-amount"></span>
             </div>
             <p class="note" id="full-note" hidden>We fill your tank to the top. You pay only for the gallons we pump.</p>
-            <p class="note">When you order more gallons, the per-gallon fee goes down. The final price can change if gas prices change.</p>
+            <p class="note">The final price can change if gas prices change.</p>
           </div>
 
           <button class="button" id="gallons-next" type="button">Next</button>
@@ -113,17 +114,25 @@
           <div class="field field-zip">
             <h2><label for="zip">What is the ZIP code there?</label></h2>
             <p class="note" id="zip-note">We are starting in a few towns first.</p>
-            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="12345" aria-describedby="zip-note zip-error">
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="12345" aria-describedby="zip-note zip-error">
             <p class="error" id="zip-error" role="alert" hidden></p>
           </div>
         </section>
 
-        <section class="card pop" id="contact-step" hidden>
+        <section class="card pop" id="contact-step" aria-labelledby="contact-title" hidden>
+          <div class="stack">
+            <h2 id="contact-title">How can we contact you?</h2>
+            <p class="note">We only contact you about GasDrop. No spam, ever.</p>
+          </div>
           <div class="field">
-            <h2><label for="contact">What is your email or phone number?</label></h2>
-            <p class="note" id="contact-note">We only contact you about GasDrop. No spam, ever.</p>
-            <input id="contact" name="contact" type="text" autocomplete="email" placeholder="you@email.com or 555-123-4567" aria-describedby="contact-note contact-error">
-            <p class="error" id="contact-error" role="alert" hidden></p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="email-error">
+            <p class="error" id="email-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="555-123-4567" aria-describedby="phone-error">
+            <p class="error" id="phone-error" role="alert" hidden></p>
           </div>
           <button class="button" id="order-button" type="submit"></button>
         </section>
@@ -144,7 +153,7 @@
             <span class="step-number" aria-hidden="true">1</span>
             <div>
               <div class="step-title">Pick your car</div>
-              <div class="step-text">We know the tank size of 50 common cars.</div>
+              <div class="step-text">We know the tank size of 100 common cars.</div>
             </div>
           </li>
           <li class="step">
@@ -163,9 +172,45 @@
           </li>
         </ol>
       </section>
+
+      <section class="card member" id="member-card" aria-labelledby="member-title">
+        <div class="stack">
+          <h2 id="member-title">Become a member</h2>
+          <p class="note">Members hear first when we come to a new area.</p>
+        </div>
+        <form class="form" id="member-form" novalidate>
+          <div class="field">
+            <label for="member-name">Name</label>
+            <input id="member-name" name="name" type="text" autocomplete="name" aria-describedby="member-name-error">
+            <p class="error" id="member-name-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="member-email">Email</label>
+            <input id="member-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="member-email-error">
+            <p class="error" id="member-email-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="member-phone">Phone number (optional)</label>
+            <input id="member-phone" name="phone" type="tel" autocomplete="tel" placeholder="555-123-4567" aria-describedby="member-phone-error">
+            <p class="error" id="member-phone-error" role="alert" hidden></p>
+          </div>
+          <div class="field field-zip">
+            <label for="member-zip">ZIP code</label>
+            <input id="member-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="12345" aria-describedby="member-zip-error">
+            <p class="error" id="member-zip-error" role="alert" hidden></p>
+          </div>
+          <button class="button" type="submit">Become a member</button>
+        </form>
+      </section>
+
+      <section class="success-card" id="member-done" aria-labelledby="member-done-title" hidden>
+        <img src="assets/success-check.svg" alt="" width="72" height="72">
+        <h2 id="member-done-title" tabindex="-1"></h2>
+        <p>This is a demo. Your info was not sent or saved.</p>
+      </section>
     </main>
 
-    <p class="demo">GasDrop is a demo. Orders are not sent or saved.</p>
+    <p class="demo">GasDrop is a demo. Orders and sign-ups are not sent or saved.</p>
   </div>
 </body>
 </html>

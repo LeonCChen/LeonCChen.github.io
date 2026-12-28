@@ -1,23 +1,12 @@
-// Order form behavior: the car lists, the gallon slider, the price, and the checks.
-// Each answer opens the next question. Nothing is sent or saved.
-// Do not log the address, the ZIP code, or the contact.
+// Order form. Do not log what the person types.
 
 import { CARS } from "./cars.js";
-import { DELIVERY_CENTS, GAS_CENTS_PER_GALLON, MIN_GALLONS, formatCents, quote } from "./pricing.js";
+import { checkEmail, checkFilled, checkOptionalPhone, checkZip, find, hideError, isZip, keepZipDigits } from "./checks.js";
+import { DELIVERY_CENTS, FEE_CENTS_PER_GALLON, GAS_CENTS_PER_GALLON, MIN_GALLONS, formatCents, quote } from "./pricing.js";
 
 const NOT_LISTED = "not-listed";
 const NOT_LISTED_MAX_GALLONS = 20;
 const START_GALLONS = 10;
-
-function find(selector) {
-  const element = document.querySelector(selector);
-  if (element === null) {
-    throw new Error(
-      `order.js: Element not found on the page. Got: null for "${selector}". Fix: add the element to index.html.`
-    );
-  }
-  return element;
-}
 
 const form = find("#order-form");
 const makeList = find("#make");
@@ -51,8 +40,10 @@ const zip = find("#zip");
 const zipError = find("#zip-error");
 
 const contactStep = find("#contact-step");
-const contact = find("#contact");
-const contactError = find("#contact-error");
+const email = find("#email");
+const emailError = find("#email-error");
+const phone = find("#phone");
+const phoneError = find("#phone-error");
 const orderButton = find("#order-button");
 
 const done = find("#order-done");
@@ -61,13 +52,12 @@ const doneOrder = find("#done-order");
 const doneAddress = find("#done-address");
 const doneContact = find("#done-contact");
 
-// The questions after the car, in order. The page shows the first `openSteps` of them.
+// The page shows the first `openSteps` of these.
 const steps = [gallonsStep, addressStep, zipStep, contactStep];
 let openSteps = 0;
 let carChosen = false;
 let tankKnown = false;
 
-// A person can change the car later. The next questions hide until the new car is complete.
 function showSteps() {
   steps.forEach((step, index) => {
     step.hidden = !carChosen || index >= openSteps;
@@ -184,7 +174,7 @@ function showPrice() {
   slider.setAttribute("aria-valuetext", `${amount}, ${total}`);
   gasLine.textContent = `${gallons} gal × ${formatCents(GAS_CENTS_PER_GALLON)}`;
   gasAmount.textContent = formatCents(price.gasCents);
-  feeLine.textContent = `${gallons} gal × ${formatCents(price.feeCentsPerGallon)}`;
+  feeLine.textContent = `${gallons} gal × ${formatCents(FEE_CENTS_PER_GALLON)}`;
   feeAmount.textContent = formatCents(price.feeCents);
   totalAmount.textContent = total;
   fullNote.hidden = !isFullTank();
@@ -193,67 +183,8 @@ function showPrice() {
 
 // Checks
 
-// An email has one "@", a "." after it, and no spaces.
-function isEmail(text) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
-}
-
-// A US phone number has exactly 10 digits.
-// Spaces, "-", "(", ")", ".", and a leading "+1" or "1" are ignored.
-function isPhone(text) {
-  let digits = text.replace(/[\s\-().]/g, "");
-  if (digits.startsWith("+1")) {
-    digits = digits.slice(2);
-  } else if (digits.length === 11 && digits.startsWith("1")) {
-    digits = digits.slice(1);
-  }
-  return /^\d{10}$/.test(digits);
-}
-
-function isZip(text) {
-  return /^\d{5}$/.test(text);
-}
-
-function showError(input, message, text) {
-  message.textContent = text;
-  message.hidden = false;
-  input.setAttribute("aria-invalid", "true");
-}
-
-function hideError(input, message) {
-  message.textContent = "";
-  message.hidden = true;
-  input.removeAttribute("aria-invalid");
-}
-
-// Each check shows or hides its message. It gives true when the answer is correct.
-
-function checkAddress() {
-  if (address.value.trim() === "") {
-    showError(address, addressError, "Enter the street address of your car.");
-    return false;
-  }
-  hideError(address, addressError);
-  return true;
-}
-
-function checkZip() {
-  if (!isZip(zip.value)) {
-    showError(zip, zipError, "Enter a 5-digit ZIP code.");
-    return false;
-  }
-  hideError(zip, zipError);
-  return true;
-}
-
-function checkContact() {
-  const text = contact.value.trim();
-  if (!isEmail(text) && !isPhone(text)) {
-    showError(contact, contactError, "Enter an email address or a 10-digit phone number.");
-    return false;
-  }
-  hideError(contact, contactError);
-  return true;
+function addressIsCorrect() {
+  return checkFilled(address, addressError, "Enter the street address of your car.");
 }
 
 // Moves to the next question
@@ -264,26 +195,32 @@ function leaveGallons() {
   gallonsNext.hidden = true;
 }
 
+function openContactIfZipIsComplete() {
+  if (isZip(zip.value)) {
+    openStep(contactStep);
+  }
+}
+
 function leaveAddress() {
-  if (!checkAddress()) {
+  if (!addressIsCorrect()) {
     address.focus();
     return;
   }
+  openContactIfZipIsComplete();
   openStep(zipStep);
   zip.focus({ preventScroll: true });
   addressNext.hidden = true;
 }
 
 function leaveZip() {
-  if (!checkZip()) {
+  if (!checkZip(zip, zipError)) {
     zip.focus();
     return;
   }
   openStep(contactStep);
-  contact.focus({ preventScroll: true });
+  email.focus({ preventScroll: true });
 }
 
-// The Enter key moves to the next question. It does not send the form too early.
 function onEnter(input, action) {
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
@@ -301,26 +238,23 @@ onEnter(address, leaveAddress);
 onEnter(zip, leaveZip);
 
 address.addEventListener("input", () => hideError(address, addressError));
-contact.addEventListener("input", () => hideError(contact, contactError));
+email.addEventListener("input", () => hideError(email, emailError));
+phone.addEventListener("input", () => hideError(phone, phoneError));
 
 zip.addEventListener("input", () => {
-  const digitsOnly = zip.value.replace(/\D/g, "").slice(0, 5);
-  if (zip.value !== digitsOnly) {
-    zip.value = digitsOnly;
-  }
+  keepZipDigits(zip);
   hideError(zip, zipError);
-  if (isZip(zip.value)) {
-    openStep(contactStep);
-  }
+  openContactIfZipIsComplete();
 });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const results = [
-    { input: address, correct: checkAddress() },
-    { input: zip, correct: checkZip() },
-    { input: contact, correct: checkContact() },
+    { input: address, correct: addressIsCorrect() },
+    { input: zip, correct: checkZip(zip, zipError) },
+    { input: email, correct: checkEmail(email, emailError) },
+    { input: phone, correct: checkOptionalPhone(phone, phoneError) },
   ];
   const firstWrong = results.find(({ correct }) => !correct);
   if (firstWrong !== undefined) {
@@ -330,7 +264,8 @@ form.addEventListener("submit", (event) => {
 
   doneOrder.textContent = `${gallonsText.textContent}, ${totalAmount.textContent}`;
   doneAddress.textContent = `${address.value.trim()}, ${zip.value}`;
-  doneContact.textContent = contact.value.trim();
+  const phoneText = phone.value.trim();
+  doneContact.textContent = phoneText === "" ? email.value.trim() : `${email.value.trim()}, ${phoneText}`;
   form.hidden = true;
   done.hidden = false;
   doneTitle.focus();
